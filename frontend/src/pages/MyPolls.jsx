@@ -5,7 +5,7 @@ import { pollService } from "../services/pollService";
 import { Button } from "../components/Button";
 import toast from "react-hot-toast";
 import { QRCodeCanvas } from "qrcode.react";
-import { Copy, QrCode, ExternalLink, BarChart2, Download, Image as ImageIcon, Check } from "lucide-react";
+import { Copy, QrCode, ExternalLink, BarChart2, Download, Image as ImageIcon, Check, Trash2 } from "lucide-react";
 
 export default function MyPolls() {
   const { getToken } = useAuth();
@@ -36,6 +36,18 @@ export default function MyPolls() {
       await pollService.closePoll(pollId, getToken);
       setPolls(polls.map(p => p._id === pollId ? { ...p, isActive: false } : p));
       toast.success("Poll closed!");
+    } catch (err) {
+      toast.error(err.message);
+    }
+  };
+
+  const handleDelete = async (pollId) => {
+    if (!window.confirm("Delete this poll permanently? This will also remove all of its votes and cannot be undone.")) return;
+
+    try {
+      await pollService.deletePoll(pollId, getToken);
+      setPolls(polls.filter(p => p._id !== pollId));
+      toast.success("Poll deleted!");
     } catch (err) {
       toast.error(err.message);
     }
@@ -124,6 +136,14 @@ export default function MyPolls() {
                         <span className="text-[10px] font-black">CLOSE</span>
                       </Button>
                     )}
+                    <Button
+                      variant="outline"
+                      className="flex-1 text-sm bg-red-50 hover:bg-red-100 text-red-600 border-none p-2"
+                      onClick={() => handleDelete(poll._id)}
+                      title="Delete Poll"
+                    >
+                      <Trash2 size={16} className="mx-auto" />
+                    </Button>
                   </div>
                 </div>
 

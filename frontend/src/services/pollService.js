@@ -114,5 +114,17 @@ export const pollService = {
     } catch (error) {
       throw new Error(error.response?.data?.message || error.message || "Failed to close poll");
     }
+  },
+
+  deletePoll: async (pollId, getToken) => {
+    try {
+      const token = await getToken();
+      const response = await api.delete(`/${pollId}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      return response.data;
+    } catch (error) {
+      throw new Error(error.response?.data?.message || error.message || "Failed to delete poll");
+    }
   }
 };

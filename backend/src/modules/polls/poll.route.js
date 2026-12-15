@@ -7,7 +7,8 @@ import {
     handleGetPollAnalytics,
     handlePublishPollResults,
     handleGetPublishedPolls,
-    handleClosePoll
+    handleClosePoll,
+    handleDeletePoll
 } from "./poll.controller.js";
 import validate from "../../common/middleware/validate.middleware.js";
 import PollDto from "./dto/poll.dto.js";
@@ -23,5 +24,6 @@ router.post("/:id/vote", validate(VoteDto), handleSubmitVote);
 router.get("/:id/analytics", handleGetPollAnalytics);
 router.post("/:id/publish", handlePublishPollResults);
 router.post("/:id/close", handleClosePoll);
+router.delete("/:id", handleDeletePoll);
 
 export default router;

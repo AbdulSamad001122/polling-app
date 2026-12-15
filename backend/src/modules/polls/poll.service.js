@@ -260,3 +260,23 @@ export async function closePollService(pollId, clerkUserId) {
 
     return poll;
 }
+
+export async function deletePollService(pollId, clerkUserId) {
+    if (!mongoose.Types.ObjectId.isValid(pollId)) {
+        throw ApiError.badRequest("Invalid Poll ID format");
+    }
+
+    const poll = await Poll.findById(pollId);
+    if (!poll) throw ApiError.notFound("Poll not found");
+
+    const user = await getOrCreateUser(clerkUserId);
+    if (!user || poll.createdBy.toString() !== user._id.toString()) {
+        throw ApiError.unauthorized("You are not authorized to delete this poll");
+    }
+
+    // Remove the poll's votes first so analytics never references a missing poll.
+    await Vote.deleteMany({ pollId: poll._id });
+    await Poll.deleteOne({ _id: poll._id });
+
+    return poll;
+}

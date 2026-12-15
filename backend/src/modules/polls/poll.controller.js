@@ -6,7 +6,8 @@ import {
     getPollAnalyticsService,
     publishPollResultsService,
     getPublishedPollsService,
-    closePollService
+    closePollService,
+    deletePollService
 } from "./poll.service.js";
 import ApiResponse from "../../common/utils/api.response.js";
 import ApiError from "../../common/utils/api-error.js";
@@ -137,5 +138,19 @@ export async function handleClosePoll(req, res) {
     } catch (error) {
         if (error instanceof ApiError) throw error;
         throw ApiError.badRequest(error.message || "Error closing poll");
+    }
+}
+
+export async function handleDeletePoll(req, res) {
+    try {
+        const { id } = req.params;
+        const auth = getAuth(req);
+        if (!auth.isAuthenticated) throw ApiError.unauthorized("Must be logged in");
+
+        await deletePollService(id, auth.userId);
+        return ApiResponse.ok(res, "Poll deleted successfully", { _id: id });
+    } catch (error) {
+        if (error instanceof ApiError) throw error;
+        throw ApiError.badRequest(error.message || "Error deleting poll");
     }
 }

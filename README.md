@@ -36,6 +36,7 @@ Pollify is a high-performance, full-stack polling platform designed for real-tim
 *   **Database**: MongoDB (Mongoose)
 *   **Communication**: Socket.io for bi-directional real-time updates
 *   **Security**: Helmet, Express Rate Limit, and Joi validation
+*   **Atlas keep-alive**: the server pings the database weekly (`ATLAS_KEEPALIVE_INTERVAL_HOURS`, default 168) so a free-tier Atlas cluster never auto-pauses after 60 days idle. Disable with `ATLAS_KEEPALIVE_DISABLED=true`; manual ping: `node src/scripts/atlasKeepalive.js`.
 
 ## Getting Started
 

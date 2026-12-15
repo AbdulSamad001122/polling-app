@@ -15,6 +15,9 @@ services:
     environment:
       PORT: "3000"
       NODE_ENV: production
+      # In-process weekly Atlas keep-alive ping (Atlas M0 pauses after 60 days idle).
+      # Set ATLAS_KEEPALIVE_INTERVAL_HOURS to change the period, or ATLAS_KEEPALIVE_DISABLED=true to turn off.
+      ATLAS_KEEPALIVE_INTERVAL_HOURS: "168"
     networks:
       - gateway-net
     healthcheck:

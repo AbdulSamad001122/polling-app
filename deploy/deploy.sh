@@ -26,7 +26,6 @@ fi
 [ "$PULL" = 1 ] && git pull --ff-only
 
 $COMPOSE build
-$COMPOSE up -d db
 $COMPOSE up -d api --wait || $COMPOSE up -d api
 
 echo -n "waiting for $URL/health ... "

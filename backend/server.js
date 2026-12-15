@@ -12,6 +12,7 @@ const PORT = Number(process.env.PORT) || 3000;
 
 import http from "http";
 import { initSocket } from "./src/common/config/socket.js";
+import { startAtlasKeepalive } from "./src/common/config/atlasKeepalive.js";
 
 async function start() {
   await connectDb();
@@ -23,6 +24,9 @@ async function start() {
   server.listen(PORT, () => {
     console.log(`Server listening on http://127.0.0.1:${PORT}`);
   });
+
+  // Keep the free-tier Atlas cluster active (pauses after 60 days without activity).
+  startAtlasKeepalive();
 }
 
 start().catch((err) => {

@@ -100,36 +100,39 @@ export default function MyPolls() {
                   {poll.expiresAt && <span>Expires: {new Date(poll.expiresAt).toLocaleString()}</span>}
                 </div>
 
-                <div className="flex gap-2 mt-4">
-                  <Link to={`/poll/${poll._id}/analytics`} className="flex-1">
-                    <Button variant="secondary" className="w-full text-sm flex items-center justify-center gap-2">
+                <div className="flex gap-2 mt-4 items-stretch">
+                  <Link to={`/poll/${poll._id}/analytics`} className="flex-1 min-w-0">
+                    <Button variant="secondary" size="sm" className="w-full h-10 text-sm flex items-center justify-center gap-2">
                       <BarChart2 size={16} /> Details
                     </Button>
                   </Link>
-                  <div className="flex gap-2 flex-1">
+                  <div className="flex gap-2 shrink-0">
                     <Button 
                       variant="outline" 
-                      className="flex-1 text-sm bg-primary/20 hover:bg-primary/40 text-secondary border-none p-2"
+                      size="icon"
+                      className="h-10 w-10 flex items-center justify-center text-sm bg-primary/20 hover:bg-primary/40 text-secondary border-none"
                       onClick={() => {
                           navigator.clipboard.writeText(`${window.location.origin}/poll/${poll._id}`);
                           toast.success("Link copied!");
                       }}
                       title="Copy Link"
                     >
-                      <Copy size={16} className="mx-auto" />
+                      <Copy size={16} />
                     </Button>
                     <Button 
                       variant="outline" 
-                      className={`flex-1 text-sm border-none p-2 transition-colors ${showQR === poll._id ? 'bg-secondary text-primary' : 'bg-primary/20 hover:bg-primary/40 text-secondary'}`}
+                      size="icon"
+                      className={`h-10 w-10 flex items-center justify-center text-sm border-none transition-colors ${showQR === poll._id ? 'bg-secondary text-primary' : 'bg-primary/20 hover:bg-primary/40 text-secondary'}`}
                       onClick={() => setShowQR(showQR === poll._id ? null : poll._id)}
                       title="Show QR Code"
                     >
-                      <QrCode size={16} className="mx-auto" />
+                      <QrCode size={16} />
                     </Button>
                     {poll.isActive && !poll.isPublished && !isExpired && (
                       <Button 
                         variant="outline" 
-                        className="flex-1 text-sm bg-red-50 hover:bg-red-100 text-red-600 border-none p-2"
+                        size="icon"
+                        className="h-10 px-2 flex items-center justify-center text-sm bg-red-50 hover:bg-red-100 text-red-600 border-none"
                         onClick={() => handleClose(poll._id)}
                         title="Close Poll"
                       >
@@ -138,11 +141,12 @@ export default function MyPolls() {
                     )}
                     <Button
                       variant="outline"
-                      className="flex-1 text-sm bg-red-50 hover:bg-red-100 text-red-600 border-none p-2"
+                      size="icon"
+                      className="h-10 w-10 flex items-center justify-center text-sm bg-red-50 hover:bg-red-100 text-red-600 border-none"
                       onClick={() => handleDelete(poll._id)}
                       title="Delete Poll"
                     >
-                      <Trash2 size={16} className="mx-auto" />
+                      <Trash2 size={16} />
                     </Button>
                   </div>
                 </div>
